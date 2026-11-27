@@ -193,14 +193,17 @@ map("n", "z0", "1z=", with_desc("Fix spelling under cursor"))
 
 local servers = {
 	-- lsp, filetypes, settings, cmd
-	{ "lua-language-server",  { "lua" },                                                        { Lua = { runtime = { version = "LuaJIT" } } }, false },
+	{ "lua-language-server",  { "lua" },                 { Lua = { runtime = { version = "LuaJIT" } } },                              false },
+	{ "slangd",               { "hlsl", "shaderslang" }, { slang = { inlayHints = { deducedTypes = true, parameterNames = true } } }, { 'slangd' } },
+	{ "glsl_analyzer",        { "glsl" },                {},                                                                          false },
 	-- { "zigscient",            { "zig" },                                                        nil,                                            { "/home/gabriel/.local/bin/zigscient" } },
-	{ "zls",                  { "zig" },                                                        { zls = { force_autofix = true } },             false },
-	{ "rust-analyzer",        { "rust" },                                                       {},                                             false },
-	{ "bash-language-server", { "sh", "bash" },                                                 {},                                             { 'bash-language-server', 'start' } },
-	{ "superhtml",            { "html", "xml" },                                                {},                                             { 'superhtml', 'lsp' } },
-	{ "biome",                { "javascript", "typescript", "typescriptreact", "json", "css" }, {},                                             { 'biome', 'lsp-proxy' } },
-	{ "clangd",               { "c" },                                                          {},                                             { 'clangd', '--background-index' } },
+	{ "zls",                  { "zig" },                 { zls = { force_autofix = true } },                                          false },
+	{ "rust-analyzer",        { "rust" },                {},                                                                          false },
+	{ "bash-language-server", { "sh", "bash" },          {},                                                                          { 'bash-language-server', 'start' } },
+	{ "superhtml",            { "html", "xml" },         {},                                                                          { 'superhtml', 'lsp' } },
+	{ "biome", { "javascript", "typescript", "typescriptreact", "json", "css",
+	}, {}, { 'biome', 'lsp-proxy' } },
+	{ "clangd", { "c" }, {}, { 'clangd', '--background-index' } },
 };
 
 local function attachme(client, bufnr)
@@ -259,9 +262,12 @@ ln.register('css', { 'css' })
 ln.register('tsx', { 'typescriptreact' })
 ln.register('typescript', { 'typescript' })
 ln.register('c', { 'c', 'h' })
+ln.register('glsl', { 'glsl' })
+ln.register('hlsl', { 'hlsl' })
+ln.register('slang', { 'slang' })
 
 vim.api.nvim_create_autocmd('FileType', {
-	pattern = { 'rust', 'zig', 'typescript', 'typescriptreact', 'html', 'css', 'c' },
+	pattern = { 'rust', 'zig', 'typescript', 'typescriptreact', 'html', 'css', 'c', 'hlsl', 'glsl', 'slang' },
 	callback = function()
 		vim.treesitter.start()
 	end,
