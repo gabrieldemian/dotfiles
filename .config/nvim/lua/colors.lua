@@ -6,7 +6,7 @@ local colors = {
 	blue = "#55748a",
 	magenta = "#63586e",
 	cyan = "#53847a",
-	white = "#8c8c8c",
+	white = "#606060",
 	black_bright = "#40434a",
 	red_bright = "#cc6666",
 	green_bright = "#99a153",
@@ -14,6 +14,6 @@ local colors = {
 	blue_bright = "#81a2be",
 	magenta_bright = "#806b86",
 	cyan_bright = "#609087",
-	white_bright = "#8f8b8b",
+	white_bright = "#787878",
 }
 return colors

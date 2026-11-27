@@ -1,7 +1,7 @@
 [colors]
 [colors.primary]
 background = "#1D1F21"
-foreground = "#8f8b8b"
+foreground = "#787878"
 [colors.normal]
 black = "#1D1F21"
 red = "#a54242"
@@ -10,7 +10,7 @@ yellow = "#9f7541"
 blue = "#55748a"
 magenta = "#63586e"
 cyan = "#53847a"
-white = "#8c8c8c"
+white = "#606060"
 [colors.bright]
 black = "#40434a"
 red = "#cc6666"
@@ -19,4 +19,4 @@ yellow = "#b98c55"
 blue = "#81a2be"
 magenta = "#806b86"
 cyan = "#609087"
-white = "#8f8b8b"
+white = "#787878"
