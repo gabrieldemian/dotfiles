@@ -108,7 +108,8 @@ vim.api.nvim_set_hl(0, 'Statement', { fg = colors.white })
 
 vim.api.nvim_set_hl(0, 'Title', { fg = colors.yellow_bright })
 vim.api.nvim_set_hl(0, 'Comment', { fg = colors.black_bright })
-vim.api.nvim_set_hl(0, 'TabLine', { bg = colors.black, fg = colors.white_bright })
+vim.api.nvim_set_hl(0, 'TabLine', { bg = colors.black, fg = colors.white })
+vim.api.nvim_set_hl(0, 'TabLineSel', { fg = colors.blue })
 vim.api.nvim_set_hl(0, 'Search', { fg = colors.yellow, bg = colors.white_bright })
 vim.api.nvim_set_hl(0, 'Visual', { fg = colors.black, bg = colors.magenta })
 
@@ -122,7 +123,6 @@ vim.api.nvim_set_hl(0, 'Float', { fg = colors.magenta })
 vim.api.nvim_set_hl(0, '@operator', { fg = colors.yellow })
 vim.api.nvim_set_hl(0, 'Boolean', { fg = colors.yellow })
 vim.api.nvim_set_hl(0, 'Error', { fg = colors.red })
-vim.api.nvim_set_hl(0, 'TabLineSel', { fg = colors.white })
 
 -----------------
 ---- plugins ----
